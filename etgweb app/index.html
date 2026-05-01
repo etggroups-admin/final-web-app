@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ETG GROUPS - Travel Management Portal">
+  <title>ETG GROUPS — Travel Management Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ====== LOGIN PAGE ====== -->
+  <div id="loginPage">
+    <div class="login-container">
+      <div class="logo">
+        <img src="images/logo.png" alt="ETG GROUPS" style="width:120px;height:auto;margin-bottom:12px;">
+        <h1>ETG GROUPS</h1>
+        <p>Travel Management Portal</p>
+      </div>
+      <form id="loginForm" autocomplete="off">
+        <div class="form-group">
+          <label>Username</label>
+          <i class="fa-solid fa-user input-icon"></i>
+          <input type="text" id="loginUser" placeholder="Enter username" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <i class="fa-solid fa-lock input-icon"></i>
+          <input type="password" id="loginPass" placeholder="Enter password" required>
+        </div>
+        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-right-to-bracket"></i> Sign In</button>
+        <div class="login-error" id="loginError"></div>
+        <div class="login-attempts" id="loginAttempts"></div>
+      </form>
+      <div style="text-align:center;margin-top:16px;">
+        <a href="#" onclick="showForgotPassword()" style="font-size:0.82rem;color:var(--accent);text-decoration:none;font-weight:500;">
+          <i class="fa-solid fa-key"></i> Forgot Password?
+        </a>
+      </div>
+      <!-- Forgot Password Form (hidden by default) -->
+      <div id="forgotPasswordSection" style="display:none;margin-top:20px;padding-top:20px;border-top:1px solid rgba(0,0,0,0.08);">
+        <h3 style="font-size:1rem;color:#1a1a2e;margin-bottom:16px;text-align:center;">
+          <i class="fa-solid fa-shield-halved"></i> Admin Password Reset
+        </h3>
+        <div id="otpStep1">
+          <p style="font-size:0.8rem;color:#666;text-align:center;margin-bottom:12px;">
+            OTP will be sent to <strong>+91 94440 *****</strong>
+          </p>
+          <button class="btn btn-primary" onclick="sendOTP()" style="margin-top:8px;">
+            <i class="fa-solid fa-paper-plane"></i> Send OTP
+          </button>
+        </div>
+        <div id="otpStep2" style="display:none;">
+          <div class="form-group">
+            <label>Enter OTP</label>
+            <i class="fa-solid fa-message input-icon"></i>
+            <input type="text" id="otpInput" placeholder="Enter 6-digit OTP" maxlength="6">
+          </div>
+          <button class="btn btn-primary" onclick="verifyOTP()">
+            <i class="fa-solid fa-check-circle"></i> Verify OTP
+          </button>
+        </div>
+        <div id="otpStep3" style="display:none;">
+          <div class="form-group">
+            <label>New Password</label>
+            <i class="fa-solid fa-lock input-icon"></i>
+            <input type="password" id="newAdminPass" placeholder="Enter new password">
+          </div>
+          <div class="form-group">
+            <label>Confirm Password</label>
+            <i class="fa-solid fa-lock input-icon"></i>
+            <input type="password" id="confirmAdminPass" placeholder="Confirm new password">
+          </div>
+          <button class="btn btn-primary" onclick="resetAdminPassword()">
+            <i class="fa-solid fa-save"></i> Reset Password
+          </button>
+        </div>
+        <div style="text-align:center;margin-top:12px;">
+          <a href="#" onclick="hideForgotPassword()" style="font-size:0.8rem;color:#888;">
+            <i class="fa-solid fa-arrow-left"></i> Back to Login
+          </a>
+        </div>
+      </div>
+    </div>
+    <div style="position:absolute;bottom:16px;left:20px;z-index:1;font-size:0.75rem;color:rgba(0,0,0,0.35);">
+      © 2026 ETG Groups. All rights reserved.
+    </div>
+  </div>
+
+  <!-- ====== APP CONTAINER ====== -->
+  <div id="appContainer">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <img src="images/logo.png" alt="ETG GROUPS" style="width:50px;height:auto;margin-bottom:6px;">
+        <h2>ETG GROUPS</h2>
+        <p>Travel Management</p>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-item active" data-page="dashboard" onclick="navigateTo('dashboard')">
+          <i class="fa-solid fa-gauge-high"></i> Dashboard
+        </a>
+        <a class="nav-item" data-page="empprofile" onclick="navigateTo('empprofile')" id="empProfileNav">
+          <i class="fa-solid fa-id-card"></i> Employee Profile
+        </a>
+        <a class="nav-item" data-page="hrms" onclick="navigateTo('hrms')" id="hrmsNav">
+          <i class="fa-solid fa-users-gear"></i> HRMS
+        </a>
+        <a class="nav-item" data-page="onboard" onclick="navigateTo('onboard')">
+          <i class="fa-solid fa-plane-departure"></i> Onboarding
+        </a>
+        <a class="nav-item" data-page="customers" onclick="navigateTo('customers')">
+          <i class="fa-solid fa-address-book"></i> Customer Details
+        </a>
+        <a class="nav-item" data-page="invoice" onclick="navigateTo('invoice')">
+          <i class="fa-solid fa-file-invoice-dollar"></i> Invoice
+        </a>
+        <a class="nav-item" data-page="purchases" onclick="navigateTo('purchases')">
+          <i class="fa-solid fa-cart-shopping"></i> Purchases
+        </a>
+        <a class="nav-item" data-page="accounting" onclick="navigateTo('accounting')" id="accountingNav">
+          <i class="fa-solid fa-chart-pie"></i> Accounting
+        </a>
+        <a class="nav-item" data-page="tickets" onclick="navigateTo('tickets')">
+          <i class="fa-solid fa-ticket"></i> Support Tickets
+        </a>
+        <a class="nav-item" data-page="calls" onclick="navigateTo('calls')">
+          <i class="fa-solid fa-phone"></i> Call Management
+        </a>
+        <a class="nav-item" data-page="mail" onclick="navigateTo('mail')">
+          <i class="fa-solid fa-envelope"></i> Mail
+        </a>
+        <div class="nav-divider"></div>
+        <a class="nav-item" data-page="admin" onclick="navigateTo('admin')" id="adminNav" style="display:none;">
+          <i class="fa-solid fa-shield-halved"></i> Admin Panel
+        </a>
+        <a class="nav-item" onclick="logout()">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </a>
+      </nav>
+      <!-- SIDEBAR NOTIFICATIONS -->
+      <div style="padding:8px 12px;border-top:1px solid rgba(255,255,255,0.08);">
+        <a class="nav-item" onclick="toggleNotifications()" id="notifBell" style="position:relative;cursor:pointer;">
+          <i class="fa-solid fa-bell"></i> Notifications
+          <span id="notifBadge" style="display:none;position:absolute;top:8px;left:26px;background:#e63946;color:#fff;font-size:0.6rem;font-weight:700;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;">0</span>
+        </a>
+        <div id="notifDropdown" style="display:none;position:absolute;left:260px;bottom:60px;width:380px;max-height:420px;overflow-y:auto;background:#fff;border:1px solid rgba(0,0,0,0.1);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,0.18);z-index:600;">
+          <div style="padding:14px 16px;border-bottom:1px solid #f0f1f5;display:flex;align-items:center;justify-content:space-between;">
+            <h4 style="font-size:0.95rem;font-family:'Outfit',sans-serif;color:#1a1a2e;"><i class="fa-solid fa-bell" style="color:var(--accent);"></i> Notifications</h4>
+            <button class="btn btn-sm btn-secondary" onclick="clearNotifications()" style="font-size:0.7rem;">Clear All</button>
+          </div>
+          <div id="notifList" style="padding:0;"></div>
+        </div>
+      </div>
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">A</div>
+          <div class="user-details">
+            <div class="name" id="userName">Admin</div>
+            <div class="role" id="userRole">Administrator</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <div class="content-wrapper">
+
+        <!-- MOBILE MENU TOGGLE -->
+        <button class="btn-icon" id="menuToggle" style="display:none;margin-bottom:16px;" onclick="document.getElementById('sidebar').classList.toggle('open')">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- ====== DASHBOARD ====== -->
+        <section class="page-section active" id="page-dashboard">
+          <div class="page-header">
+            <h1><i class="fa-solid fa-gauge-high"></i> Dashboard</h1>
+            <div class="breadcrumb"><span>Home</span><span class="sep">/</span><span class="current">Dashboard</span></div>
+          </div>
+          <div class="stats-grid" id="dashStats"></div>
+          <div class="dash-grid">
+            <div class="dash-card" onclick="navigateTo('empprofile')" id="empProfileCard">
+              <div class="card-icon"><i class="fa-solid fa-id-card"></i></div>
+              <h3>Employee Profile</h3>
+              <p>Create & manage employee profiles</p>
+            </div>
+            <div class="dash-card" onclick="navigateTo('hrms')" id="hrmsCard">
+              <div class="card-icon"><i class="fa-solid fa-users-gear"></i></div>
+              <h3>HRMS</h3>
+              <p>Manage employees, attendance & payroll</p>
+            </div>
+            <div class="dash-card" onclick="navigateTo('onboard')">
+              <div class="card-icon"><i class="fa-solid fa-plane-departure"></i></div>
+              <h3>Onboarding</h3>
+              <p>New customer registration & booking</p>
+            </div>
+            <div class="dash-card" onclick="navigateTo('customers')">
+              <div class="card-icon"><i class="fa-solid fa-address-book"></i></div>
+              <h3>Customer Details</h3>
+              <p>View & manage client database</p>
+            </div>
+            <div class="dash-card" onclick="navigateTo('invoice')">
+              <div class="card-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+              <h3>Invoice</h3>
+              <p>Generate & download invoices</p>
+            </div>
+            <div class="dash-card" onclick="navigateTo('purchases')">
+              <div class="card-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+              <h3>Purchases</h3>
+              <p>Track vendor expenses & payments</p>
+            </div>
+            <div class="dash-card" onclick="navigateTo('accounting')" id="accountingCard">
+              <div class="card-icon"><i class="fa-solid fa-chart-pie"></i></div>
+              <h3>Accounting</h3>
+              <p>Financial reports & analysis</p>
+            </div>
+            <div class="dash-card" onclick="navigateTo('tickets')">
+              <div class="card-icon"><i class="fa-solid fa-ticket"></i></div>
+              <h3>Support Tickets</h3>
+              <p>Raise & track complaint tickets</p>
+            </div>
+            <div class="dash-card" onclick="navigateTo('calls')">
+              <div class="card-icon"><i class="fa-solid fa-phone"></i></div>
+              <h3>Call Management</h3>
+              <p>Make calls & manage recordings</p>
+            </div>
+            <div class="dash-card" onclick="navigateTo('mail')">
+              <div class="card-icon"><i class="fa-solid fa-envelope"></i></div>
+              <h3>Mail</h3>
+              <p>Send &amp; receive internal mails</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====== HRMS ====== -->
+        <section class="page-section" id="page-hrms">
+          <div class="page-header">
+            <h1><i class="fa-solid fa-users-gear"></i> HRMS</h1>
+            <div class="breadcrumb"><span>Home</span><span class="sep">/</span><span class="current">HRMS</span></div>
+          </div>
+          <div class="tabs">
+            <button class="tab-btn active" onclick="switchHrmsTab('employees')">Employees</button>
+            <button class="tab-btn" onclick="switchHrmsTab('attendance')">Attendance</button>
+            <button class="tab-btn" onclick="switchHrmsTab('leave')">Leave Management</button>
+            <button class="tab-btn" onclick="switchHrmsTab('payroll')">Payroll</button>
+          </div>
+          <div id="hrmsContent"></div>
+        </section>
+
+        <!-- ====== ONBOARDING ====== -->
+        <section class="page-section" id="page-onboard">
+          <div class="page-header">
+            <h1><i class="fa-solid fa-plane-departure"></i> Onboarding</h1>
+            <div class="breadcrumb"><span>Home</span><span class="sep">/</span><span class="current">Onboarding</span></div>
+          </div>
+          <div id="onboardContent"></div>
+        </section>
+
+        <!-- ====== CUSTOMERS ====== -->
+        <section class="page-section" id="page-customers">
+          <div class="page-header">
+            <h1><i class="fa-solid fa-address-book"></i> Customer Details</h1>
+            <div class="breadcrumb"><span>Home</span><span class="sep">/</span><span class="current">Customers</span></div>
+          </div>
+          <div id="customersContent"></div>
+        </section>
+
+        <!-- ====== INVOICE ====== -->
+        <section class="page-section" id="page-invoice">
+          <div class="page-header">
+            <h1><i class="fa-solid fa-file-invoice-dollar"></i> Invoice</h1>
+            <div class="breadcrumb"><span>Home</span><span class="sep">/</span><span class="current">Invoice</span></div>
+          </div>
+          <div id="invoiceContent"></div>
+        </section>
+
+        <!-- ====== PURCHASES ====== -->
+        <section class="page-section" id="page-purchases">
+          <div class="page-header">
+            <h1><i class="fa-solid fa-cart-shopping"></i> Purchases</h1>
+            <div class="breadcrumb"><span>Home</span><span class="sep">/</span><span class="current">Purchases</span></div>
+          </div>
+          <div id="purchasesContent"></div>
+        </section>
+
+        <!-- ====== ACCOUNTING ====== -->
+        <section class="page-section" id="page-accounting">
+          <div class="page-header">
+            <h1><i class="fa-solid fa-chart-pie"></i> Accounting</h1>
+            <div class="breadcrumb"><span>Home</span><span class="sep">/</span><span class="current">Accounting</span></div>
+          </div>
+          <div id="accountingContent"></div>
+        </section>
+
+        <!-- ====== ADMIN ====== -->
+        <section class="page-section" id="page-admin">
+          <div class="page-header">
+            <h1><i class="fa-solid fa-shield-halved"></i> Admin Panel</h1>
+            <div class="breadcrumb"><span>Home</span><span class="sep">/</span><span class="current">Admin</span></div>
+          </div>
+          <div id="adminContent"></div>
+        </section>
+
+        <!-- ====== SUPPORT TICKETS ====== -->
+        <section class="page-section" id="page-tickets">
+          <div class="page-header">
+            <h1><i class="fa-solid fa-ticket"></i> Support Tickets</h1>
+            <div class="breadcrumb"><span>Home</span><span class="sep">/</span><span class="current">Support Tickets</span></div>
+          </div>
+          <div id="ticketsContent"></div>
+        </section>
+
+        <!-- ====== CALL MANAGEMENT ====== -->
+        <section class="page-section" id="page-calls">
+          <div class="page-header">
+            <h1><i class="fa-solid fa-phone"></i> Call Management</h1>
+            <div class="breadcrumb"><span>Home</span><span class="sep">/</span><span class="current">Call Management</span></div>
+          </div>
+          <div id="callsContent"></div>
+        </section>
+
+        <!-- ====== EMPLOYEE PROFILE ====== -->
+        <section class="page-section" id="page-empprofile">
+          <div class="page-header">
+            <h1><i class="fa-solid fa-id-card"></i> Employee Profile</h1>
+            <div class="breadcrumb"><span>Home</span><span class="sep">/</span><span class="current">Employee Profile</span></div>
+          </div>
+          <div id="empProfileContent"></div>
+        </section>
+
+        <!-- ====== MAIL ====== -->
+        <section class="page-section" id="page-mail">
+          <div id="mailApp"></div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+    <div class="modal" id="modalBox">
+      <div class="modal-header">
+        <h3 id="modalTitle">Modal</h3>
+        <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK (Cloud Database for multi-user sync) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+
+  <script src="js/app.js"></script>
+  <script src="js/hrms.js"></script>
+  <script src="js/onboard.js"></script>
+  <script src="js/customers.js"></script>
+  <script src="js/invoice.js"></script>
+  <script src="js/purchases.js"></script>
+  <script src="js/accounting.js"></script>
+  <script src="js/tickets.js"></script>
+  <script src="js/calls.js"></script>
+  <script src="js/empprofile.js"></script>
+  <script src="js/mail.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>
